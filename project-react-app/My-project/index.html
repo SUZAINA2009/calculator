@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        body{
+            background-color: #f0f0f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .card{
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 360px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        h1 {font-size: 22px; 
+            color: #1a1a2e; 
+            margin-bottom: 4px;}
+        h3 {font-size: 14px; 
+            color: #534AB7; 
+            margin-bottom: 16px; 
+            padding-bottom: 16px; 
+            border-bottom: 1.5px solid #e8e6ff;}
+        h4 {font-size: 11px; 
+            color: #aaa; 
+            text-transform: uppercase; 
+            letter-spacing: 0.07em; 
+            margin-bottom: 8px;}
+        p{font-size: 13px; 
+            color: #666; 
+            line-height: 1.65; 
+            margin-bottom: 16px; 
+            padding-bottom: 16px; 
+            border-bottom: 1.5px solid #e8e6ff;}
+        ul{display: flex; 
+            gap: 6px; 
+            list-style: none; 
+            padding: 0; 
+            margin-bottom: 20px;}
+        li{background: #EEEDFE; 
+            color: #3C3489; 
+            font-size: 12px; 
+            padding: 3px 10px; 
+            border-radius: 99px; 
+            font-weight: 500;
+            transition: background 0.2s ease, transform 0.15s ease;}
+        a{ display: inline-block; 
+            background: #534AB7; 
+            color: white; 
+            padding: 9px 20px; 
+            border-radius: 8px; 
+            font-size: 13px; 
+            font-weight: 600; 
+            text-decoration: none; 
+            transition: background 0.2s ease, transform 0.15s ease;}
+        a:hover {
+            background: #3C3489;
+            transform: scale(1.04);
+        }
+        .card:hover{
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(83, 74, 183, 0.2);
+        }
+        li:hover{
+            background: #3C3489;
+            color: white;
+        }
+        .card.dark{ background: #1a1a2e;}
+        .card.dark h1{color: #e8e6ff;}
+        .card.dark h3{ color: #AFA9EC; border-color: #2e2a52;}
+        .card.dark p {color: #9998b8; border-color: #2e2a52;}
+        .card.dark li{background: #2e2a52; color: #AFA9EC;}
+
+        .Skill { display: flex; gap: 6px; margin-bottom: 16px;}
+        .Skill input{ flex: 1; padding: 6px 12px; border-radius: 7px; border: 1.5px solid #e8e6ff; font-size: 12px; outline: none;}
+        .Skill button{ padding: 6px 12px; background: #534AB7; color: white; border: none; border-radius: 7px; cursor: pointer;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <button id="toggleBtn" onclick="toggleDark()">Dark</button>
+  <h1>Suzaina Sharma</h1>
+  <h3>Aspiring Developer</h3>
+  <p>I am a student currently pursuing B.Tech in computer science. I'm in 3rd year. I live in New Delhi.</p>
+  <h4>Skills</h4>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+    <div class="Skill">
+    <input type="text" id="skillInput" placeholder="Enter a new skill">
+    <button onclick="addSkill()">Add Skill</button>
+    </div>
+  <a href="https://github.com">View my GitHub</a>
+    
+</div>
+<script>
+    function toggleDark(){
+        const card = document.getElementById('toggleBtn').closest('.card');
+        card.classList.toggle('dark');
+        const btn = document.getElementById('toggleBtn');
+        btn.textContent = card.classList.contains('dark') ? 'Light' : 'Dark';
+    }
+    function addSkill(){
+        const input = document.getElementById('skillInput')
+        const value = input.value.trim();
+        if (value === '') return;
+        const ul = document.querySelector('ul');
+        const li = document.createElement('li');
+        li.textContent = value;
+        ul.appendChild(li);
+        input.value ='';
+    }
+    document.getElementById('skillInput').addEventListener('keydown', function(e){
+        if (e.key === 'Enter') addSkill();
+    })
+</script>
+</body>
+</html>

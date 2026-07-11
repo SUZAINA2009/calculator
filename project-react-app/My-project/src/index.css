@@ -1,0 +1,116 @@
+body{
+  background-color: #f0f0f8;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 360%;
+  transition: all 0.3s ease;
+}
+
+.card.dark {
+  background: #1a1a2e;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+h1{
+  font-size: 22px;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+  transition: color 0.3s;
+}
+.dark h1 {color: #e8e6ff;}
+h3{
+  font-size: 14px;
+  color: #534AB7;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #e8e6ff;
+  transition: all 0.3s;
+}
+.dark h3{
+  color: #AFA9EC;
+  border-color: #2e2a52;
+}
+
+ul{
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+li{
+  background: #EEEDFE;
+  color: #3C3489;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.dark li{
+  background: #2e2a52;
+  color: #AFA9EC;
+}
+.add-row{ 
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.add-row input{
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #e8e6ff;
+  font-size: 12px;
+  outline: none;
+  transition: all 0.3s;
+}
+.dark .add-row input{
+  background: #2e2a52;
+  border-color: #3d3870;
+  color: #e8e6ff;
+}
+.add-row button{
+  padding: 7px 14px;
+  background: #534AB7;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggle-btn{
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1.5px solid #534AB7;
+  background: transparent;
+  color: #534AB7;
+  cursor: pointer;
+  transition: all 0.2s;
+  }
+  .dark .toggle-btn{
+    border-color: #AFA9EC;
+    color: #AFA9EC;
+  }
+
+  .card-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
